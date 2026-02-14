@@ -1,16 +1,21 @@
 import express from 'express';
 import cors from 'cors';
+import { requestIdMiddleware } from './middleware/request-id.middleware';
+import { loggerMiddleware } from './middleware/logger.middleware';
+import { errorHandler } from './middleware/error-handler';
 import authRoutes from './routes/auth.routes';
 import userRoutes from './routes/user.routes';
 import onboardingRoutes from './routes/onboarding.routes';
 import verificationRoutes from './routes/verification.routes';
-import { errorHandler } from './middleware/error-handler';
 
 export function createApp() {
   const app = express();
 
+  // Global middleware (order matters)
   app.use(express.json());
   app.use(cors());
+  app.use(requestIdMiddleware);       // 1. Assign request ID
+  app.use(loggerMiddleware);          // 2. Log requests with ID
 
   // Routes
   app.use('/v1/auth', authRoutes);
@@ -18,7 +23,7 @@ export function createApp() {
   app.use('/v1/onboarding', onboardingRoutes);
   app.use('/v1/verification', verificationRoutes);
 
-  // Global error handler (must be after routes)
+  // Error handler (must be last)
   app.use(errorHandler);
 
   return app;

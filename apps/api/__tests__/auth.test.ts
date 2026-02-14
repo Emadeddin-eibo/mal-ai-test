@@ -152,7 +152,7 @@ describe('Onboarding API', () => {
 
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('VALIDATION_ERROR');
-    expect(res.body.error.details.fieldErrors['profile.fullName']).toBeDefined();
+    expect(res.body.error.details.fieldErrors['profile']).toBeDefined();
   });
 });
 

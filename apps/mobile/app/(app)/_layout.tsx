@@ -1,16 +1,37 @@
 import { Stack, Redirect, useRouter } from 'expo-router';
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, ActivityIndicator, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../../src/stores/auth.store';
 import { useTheme } from '../../src/theme/ThemeProvider';
+import { useSessionGuard } from '../../src/hooks/useSessionGuard';
 
 export default function AppLayout() {
-  const status = useAuthStore((s) => s.status);
+  const { status, _hasHydrated } = useAuthStore();
+  const { isReady } = useSessionGuard();
   const theme = useTheme();
   const router = useRouter();
 
-  if (status !== 'logged_in') {
+  // Wait for AsyncStorage rehydration before making routing decisions
+  if (!_hasHydrated) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.colors.background }}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
+      </View>
+    );
+  }
+
+  // Redirect unauthenticated users
+  if (status === 'logged_out' || status === 'expired') {
     return <Redirect href="/(auth)/login" />;
+  }
+
+  // Show loading during refresh
+  if (status === 'refreshing') {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.colors.background }}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
+      </View>
+    );
   }
 
   return (

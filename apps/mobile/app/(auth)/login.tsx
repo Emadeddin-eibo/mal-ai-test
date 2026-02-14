@@ -7,6 +7,7 @@ import { useTheme } from '../../src/theme/ThemeProvider';
 import { ScreenContainer } from '../../src/components/ui/ScreenContainer';
 import { Button } from '../../src/components/ui/Button';
 import { TextInput } from '../../src/components/ui/TextInput';
+import { SessionExpiredToast } from '../../src/components/SessionExpiredToast';
 import { AxiosError } from 'axios';
 import { ApiError } from '../../src/types';
 
@@ -46,6 +47,9 @@ export default function LoginScreen() {
 
   return (
     <ScreenContainer>
+      {/* Show toast if session expired */}
+      <SessionExpiredToast />
+
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.flex}

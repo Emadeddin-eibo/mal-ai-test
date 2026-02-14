@@ -9,17 +9,17 @@
 | ID | Guide | Debt | Priority | Status | Resolution Guide |
 |----|-------|------|----------|--------|-----------------|
 | TD-001 | 1 | Plain-text password comparison (no bcrypt) | Low | Open | N/A (acceptable for in-memory) |
-| TD-002 | 1 | Auth check duplicated in route handlers | Medium | Open | Guide 4 (extract middleware) |
-| TD-003 | 1 | Basic validation only (no centralized schema) | Medium | Open | Guide 4 (centralized validation) |
-| TD-004 | 1 | No request logging | Low | Open | Guide 4 (structured logging) |
-| TD-005 | 2 | No refresh-retry Axios interceptor | Medium | Open | Guide 5 |
-| TD-006 | 2 | Basic route guard (store check only, no token validation) | Medium | Open | Guide 5 |
+| TD-002 | 1 | Auth check duplicated in route handlers | Medium | **Resolved** | Guide 4 (auth middleware) |
+| TD-003 | 1 | Basic validation only (no centralized schema) | Medium | **Resolved** | Guide 4 (Zod schema) |
+| TD-004 | 1 | No request logging | Low | **Resolved** | Guide 4 (pino + correlation IDs) |
+| TD-005 | 2 | No refresh-retry Axios interceptor | Medium | **Resolved** | Guide 5 (interceptor + queue) |
+| TD-006 | 2 | Basic route guard (store check only, no token validation) | Medium | **Resolved** | Guide 5 (session guard hook) |
 | TD-007 | 2 | No session persistence (SecureStore) | Low | Open | Optional enhancement |
 | TD-008 | 2 | Home screen placeholder (no real data fetch) | Low | **Resolved** | Guide 3 |
 | TD-009 | 2 | Onboarding/verification stores are skeletons | Low | **Resolved** | Guide 3 |
 | TD-010 | 3 | No client-side date picker (DOB is raw text input) | Low | Open | Could add datetimepicker later |
 | TD-011 | 3 | Country/nationality use basic text input or minimal picker | Low | Open | Could add searchable picker |
-| TD-012 | 3 | No field-level server errors mapped back to form fields | Medium | Open | Guide 5 |
+| TD-012 | 3 | No field-level server errors mapped back to form fields | Medium | **Resolved** | Guide 5 (mapServerErrors hook) |
 | TD-013 | 4 | Route handlers don't use asyncHandler consistently | Low | Open | Should wrap all for safety |
 | TD-014 | 4 | No rate limiting | Low | Open | Out of scope |
 | TD-015 | 4 | Logger disabled in test environment (noisy) | Low | Open | Could add test-specific config |
@@ -39,7 +39,7 @@
 | Guide | Test Suite | Tests | Pass | Fail |
 |-------|-----------|-------|------|------|
 | 1 | `auth.test.ts` | 11 | 11 | 0 |
-| 4 | `validation.test.ts` | 8 | — | — |
+| 4 | `validation.test.ts` | 8 | 8 | 0 |
 | 6 | `verification.test.ts` | 6 | — | — |
 
 **Total API Tests**: 18 (pending execution)
@@ -49,8 +49,8 @@
 | Guide | Test Suite | Tests | Pass | Fail |
 |-------|-----------|-------|------|------|
 | 3 | `onboarding.store.test.ts` | 12 | 12 | 0 |
-| 5 | `auth.store.test.ts` | 6 | — | — |
-| 5 | `refresh-retry.test.ts` | 4 | — | — |
+| 5 | `auth.store.test.ts` | 7 | 7 | 0 |
+| 5 | `refresh-retry.test.ts` | 4 | 4 | 0 |
 
 **Total Mobile Tests**: 20 (pending execution)
 

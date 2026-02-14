@@ -2,7 +2,7 @@ import { Router, Request, Response, NextFunction } from 'express';
 import { LoginRequest, RefreshRequest, UserResponse, SessionResponse } from '../types';
 import { findUserByEmail, sessions, refreshTokens } from '../store/in-memory.store';
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/tokens';
-import { invalidCredentials, invalidRefreshToken, validationError } from '../utils/errors';
+import { AppError } from '../utils/errors';
 
 const router = Router();
 
@@ -16,13 +16,13 @@ router.post('/login', (req: Request, res: Response, next: NextFunction) => {
     if (!email) fieldErrors.email = 'Email is required';
     if (!password) fieldErrors.password = 'Password is required';
     if (Object.keys(fieldErrors).length > 0) {
-      throw validationError(fieldErrors);
+      throw AppError.validationError(fieldErrors);
     }
 
     // Find user
     const user = findUserByEmail(email);
     if (!user || user.password !== password) {
-      throw invalidCredentials();
+      throw AppError.invalidCredentials();
     }
 
     // Generate tokens
@@ -62,19 +62,19 @@ router.post('/refresh', (req: Request, res: Response, next: NextFunction) => {
     const { refreshToken: refreshTokenValue } = req.body as RefreshRequest;
 
     if (!refreshTokenValue) {
-      throw validationError({ refreshToken: 'Refresh token is required' });
+      throw AppError.validationError({ refreshToken: 'Refresh token is required' });
     }
 
     // Verify the JWT refresh token
     const payload = verifyRefreshToken(refreshTokenValue);
     if (!payload) {
-      throw invalidRefreshToken();
+      throw AppError.invalidRefreshToken();
     }
 
     // Check if refresh token is tracked
     const oldAccessToken = refreshTokens.get(refreshTokenValue);
     if (!oldAccessToken) {
-      throw invalidRefreshToken();
+      throw AppError.invalidRefreshToken();
     }
 
     // Clean up old tokens
