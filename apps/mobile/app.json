@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "eKYC Onboarding",
+    "slug": "ekyc-onboarding",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "ekyc",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ekyc.onboarding"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0066FF"
+      },
+      "package": "com.ekyc.onboarding"
+    },
+    "plugins": ["expo-router"]
+  }
+}

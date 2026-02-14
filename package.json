@@ -1,0 +1,9 @@
+{
+  "name": "ekyc-onboarding",
+  "private": true,
+  "scripts": {
+    "api:dev": "cd apps/api && npm run dev",
+    "api:test": "cd apps/api && npm test",
+    "mobile:start": "cd apps/mobile && npx expo start"
+  }
+}
