@@ -4,6 +4,7 @@ import { onboardingDraftSchema, zodToFieldErrors } from '../validation/onboardin
 import { verificationStatuses } from '../store/in-memory.store';
 import { generateSubmissionId } from '../utils/ids';
 import { AppError } from '../utils/errors';
+import { scheduleVerificationProcessing } from '../services/verification.service';
 
 const router = Router();
 
@@ -24,6 +25,9 @@ router.post('/submit', authMiddleware, (req, res) => {
     updatedAt: new Date().toISOString(),
     details: { reasons: [] },
   });
+
+  // Auto-schedule async processing (simulates real verification pipeline)
+  scheduleVerificationProcessing(req.userId!);
 
   res.status(201).json({ submissionId, status: 'RECEIVED' as const });
 });

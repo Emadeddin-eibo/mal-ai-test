@@ -40,9 +40,11 @@ const STATUS_CONFIG: Record<VerificationStatusType, StatusDisplay> = {
 interface StatusCardProps {
   status: VerificationStatusType;
   updatedAt?: string;
+  reasons?: string[];
+  isPolling?: boolean;
 }
 
-export function StatusCard({ status, updatedAt }: StatusCardProps) {
+export function StatusCard({ status, updatedAt, reasons, isPolling }: StatusCardProps) {
   const theme = useTheme();
   const config = STATUS_CONFIG[status];
   const dotColor = theme.colors[config.colorKey];
