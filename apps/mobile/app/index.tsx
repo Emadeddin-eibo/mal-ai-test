@@ -1,31 +1,12 @@
-import { Text, View, StyleSheet } from 'react-native';
+import { Redirect } from 'expo-router';
+import { useAuthStore } from '../src/stores/auth.store';
 
 export default function Index() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>eKYC Onboarding</Text>
-      <Text style={styles.subtitle}>Mobile app scaffold — Guide 2 will build this out.</Text>
-    </View>
-  );
-}
+  const status = useAuthStore((s) => s.status);
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    padding: 24,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#0F0F1A',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#6B7280',
-    textAlign: 'center',
-  },
-});
+  if (status === 'logged_in') {
+    return <Redirect href="/(app)" />;
+  }
+
+  return <Redirect href="/(auth)/login" />;
+}
