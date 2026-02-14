@@ -13,14 +13,24 @@ export const refreshTokens = new Map<string, string>();
 export const verificationStatuses = new Map<string, VerificationStatus>();
 
 // === Seed data ===
-const seedUser: User = {
-  id: 'USR-001',
-  email: 'jane.doe@example.com',
-  fullName: 'Jane Doe',
-  password: 'password123',
-};
+const seedUsers: User[] = [
+  {
+    id: 'USR-001',
+    email: 'jane.doe@example.com',
+    fullName: 'Jane Doe',
+    password: 'password123',
+  },
+  {
+    id: 'USR-002',
+    email: 'emad@mail.com',
+    fullName: 'Emad',
+    password: 'password123',
+  },
+];
 
-users.set(seedUser.id, seedUser);
+for (const user of seedUsers) {
+  users.set(user.id, user);
+}
 
 // === Helper: find user by email ===
 export function findUserByEmail(email: string): User | undefined {
@@ -38,5 +48,7 @@ export function resetStore(): void {
   verificationStatuses.clear();
 
   // Re-seed
-  users.set(seedUser.id, seedUser);
+  for (const user of seedUsers) {
+    users.set(user.id, user);
+  }
 }

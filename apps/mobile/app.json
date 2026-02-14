@@ -17,6 +17,9 @@
       },
       "package": "com.ekyc.onboarding"
     },
-    "plugins": ["expo-router"]
+    "plugins": [
+      "expo-router",
+      "@react-native-community/datetimepicker"
+    ]
   }
 }

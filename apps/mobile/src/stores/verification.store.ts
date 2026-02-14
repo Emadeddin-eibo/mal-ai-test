@@ -29,9 +29,10 @@ export const useVerificationStore = create<VerificationState>()((set, get) => ({
   fetchStatus: async () => {
     // Don't set loading if polling (prevents UI flicker)
     if (!get().isPolling) {
-      set({ isLoading: true });
+      set({ isLoading: true, error: null });
+    } else {
+      set({ error: null });
     }
-    set({ error: null });
 
     try {
       const status = await verificationService.getStatus();
