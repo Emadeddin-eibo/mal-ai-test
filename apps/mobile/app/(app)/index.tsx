@@ -1,49 +1,87 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React, { useEffect } from 'react';
+import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../../src/stores/auth.store';
+import { useVerificationStore } from '../../src/stores/verification.store';
+import { useOnboardingStore } from '../../src/stores/onboarding.store';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { ScreenContainer } from '../../src/components/ui/ScreenContainer';
 import { Button } from '../../src/components/ui/Button';
+import { UserGreeting } from '../../src/components/home/UserGreeting';
+import { StatusCard } from '../../src/components/home/StatusCard';
 
 export default function HomeScreen() {
   const theme = useTheme();
   const user = useAuthStore((s) => s.user);
+  const { status, isLoading, error, fetchStatus } = useVerificationStore();
+  const { currentStep, draft } = useOnboardingStore();
   const router = useRouter();
+
+  useEffect(() => {
+    fetchStatus();
+  }, []);
+
+  const hasInProgressDraft =
+    currentStep > 0 || draft.profile.fullName !== '';
+
+  const handleStartOnboarding = () => {
+    router.push('/(app)/onboarding');
+  };
 
   return (
     <ScreenContainer>
       <View style={styles.content}>
-        {/* Welcome */}
-        <Text style={[styles.welcome, { color: theme.colors.textSecondary }]}>Welcome back,</Text>
-        <Text style={[styles.name, { color: theme.colors.text }]}>{user?.fullName}</Text>
+        <UserGreeting name={user?.fullName || 'User'} />
 
-        {/* Status Card (placeholder — real data in Guide 3) */}
-        <View
-          style={[
-            styles.statusCard,
-            {
-              backgroundColor: theme.colors.surface,
-              borderRadius: theme.borderRadius.lg,
-              borderColor: theme.colors.border,
-            },
-          ]}
-        >
-          <Text style={[styles.statusLabel, { color: theme.colors.textSecondary }]}>
-            Verification Status
-          </Text>
-          <View style={styles.statusRow}>
-            <View style={[styles.statusDot, { backgroundColor: theme.colors.textSecondary }]} />
-            <Text style={[styles.statusText, { color: theme.colors.text }]}>Not Started</Text>
+        {isLoading ? (
+          <ActivityIndicator
+            color={theme.colors.primary}
+            style={styles.loader}
+          />
+        ) : error ? (
+          <View
+            style={[
+              styles.errorBanner,
+              {
+                backgroundColor: theme.colors.error + '15',
+                borderRadius: theme.borderRadius.sm,
+              },
+            ]}
+          >
+            <Text style={[styles.errorText, { color: theme.colors.error }]}>
+              {error}
+            </Text>
+            <Button
+              title="Retry"
+              onPress={fetchStatus}
+              variant="secondary"
+              style={styles.retryButton}
+            />
           </View>
-        </View>
+        ) : (
+          <StatusCard
+            status={status?.status || 'NOT_STARTED'}
+            updatedAt={status?.updatedAt}
+          />
+        )}
 
-        {/* Action */}
-        <Button
-          title="Start Verification"
-          onPress={() => router.push('/(app)/onboarding')}
-          style={{ marginTop: theme.spacing.lg }}
-        />
+        {(status?.status === 'NOT_STARTED' || !status) && (
+          <Button
+            title={
+              hasInProgressDraft ? 'Resume Verification' : 'Start Verification'
+            }
+            onPress={handleStartOnboarding}
+            style={styles.ctaButton}
+          />
+        )}
+
+        {status?.status === 'REJECTED' && (
+          <Button
+            title="Retry Verification"
+            onPress={handleStartOnboarding}
+            style={styles.ctaButton}
+          />
+        )}
       </View>
     </ScreenContainer>
   );
@@ -54,38 +92,22 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: 32,
   },
-  welcome: {
-    fontSize: 16,
+  loader: {
+    marginTop: 40,
   },
-  name: {
-    fontSize: 26,
-    fontWeight: '700',
-    marginTop: 4,
-  },
-  statusCard: {
-    padding: 20,
-    marginTop: 32,
-    borderWidth: 1,
-  },
-  statusLabel: {
-    fontSize: 13,
-    fontWeight: '500',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: 12,
-  },
-  statusRow: {
-    flexDirection: 'row',
+  errorBanner: {
+    padding: 16,
+    marginTop: 24,
     alignItems: 'center',
   },
-  statusDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    marginRight: 8,
+  errorText: {
+    fontSize: 14,
+    marginBottom: 8,
   },
-  statusText: {
-    fontSize: 17,
-    fontWeight: '600',
+  retryButton: {
+    marginTop: 4,
+  },
+  ctaButton: {
+    marginTop: 24,
   },
 });

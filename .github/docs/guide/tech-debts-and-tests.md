@@ -15,7 +15,7 @@
 | TD-005 | 2 | No refresh-retry Axios interceptor | Medium | Open | Guide 5 |
 | TD-006 | 2 | Basic route guard (store check only, no token validation) | Medium | Open | Guide 5 |
 | TD-007 | 2 | No session persistence (SecureStore) | Low | Open | Optional enhancement |
-| TD-008 | 2 | Home screen placeholder (no real data fetch) | Low | Open | Guide 3 |
+| TD-008 | 2 | Home screen placeholder (no real data fetch) | Low | **Resolved** | Guide 3 |
 | TD-009 | 2 | Onboarding/verification stores are skeletons | Low | **Resolved** | Guide 3 |
 | TD-010 | 3 | No client-side date picker (DOB is raw text input) | Low | Open | Could add datetimepicker later |
 | TD-011 | 3 | Country/nationality use basic text input or minimal picker | Low | Open | Could add searchable picker |
@@ -38,7 +38,7 @@
 
 | Guide | Test Suite | Tests | Pass | Fail |
 |-------|-----------|-------|------|------|
-| 1 | `auth.test.ts` | 4 | — | — |
+| 1 | `auth.test.ts` | 11 | 11 | 0 |
 | 4 | `validation.test.ts` | 8 | — | — |
 | 6 | `verification.test.ts` | 6 | — | — |
 
@@ -48,7 +48,7 @@
 
 | Guide | Test Suite | Tests | Pass | Fail |
 |-------|-----------|-------|------|------|
-| 3 | `onboarding.store.test.ts` | 10 | — | — |
+| 3 | `onboarding.store.test.ts` | 12 | 12 | 0 |
 | 5 | `auth.store.test.ts` | 6 | — | — |
 | 5 | `refresh-retry.test.ts` | 4 | — | — |
 

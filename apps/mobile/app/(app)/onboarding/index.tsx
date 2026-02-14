@@ -1,35 +1,10 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { useTheme } from '../../../src/theme/ThemeProvider';
-import { ScreenContainer } from '../../../src/components/ui/ScreenContainer';
+import { Redirect } from 'expo-router';
+import { useOnboardingStore } from '../../../src/stores/onboarding.store';
+import { ONBOARDING_STEPS } from '../../../src/constants/onboarding';
 
 export default function OnboardingIndex() {
-  const theme = useTheme();
+  const currentStep = useOnboardingStore((s) => s.currentStep);
+  const stepRoute = ONBOARDING_STEPS[currentStep].route;
 
-  return (
-    <ScreenContainer>
-      <View style={styles.container}>
-        <Text style={[styles.title, { color: theme.colors.text }]}>Onboarding</Text>
-        <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
-          Coming in Guide 3
-        </Text>
-      </View>
-    </ScreenContainer>
-  );
+  return <Redirect href={`/(app)/onboarding/${stepRoute}` as any} />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '600',
-  },
-  subtitle: {
-    fontSize: 14,
-    marginTop: 8,
-  },
-});
